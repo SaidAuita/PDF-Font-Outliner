@@ -88,7 +88,11 @@ def validate_conversion(
 
     try:
         with open_pdf(original_pdf) as pdf_before, open_pdf(outlined_pdf) as pdf_after:
-            qpdf_problems = pdf_after.check_pdf_syntax()
+            qpdf_problems = (
+                pdf_after.check_pdf_syntax()
+                if hasattr(pdf_after, "check_pdf_syntax")
+                else pdf_after.check()
+            )
             qpdf_errors = [p for p in qpdf_problems if "error" in str(p).lower()]
             if qpdf_errors:
                 val.structural_ok = False
