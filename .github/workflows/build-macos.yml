@@ -1,7 +1,12 @@
-name: Build macOS Binary (Apple Silicon)
+name: Build macOS Binaries (Apple Silicon & Intel)
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to attach macOS archives to (leave empty for artifact only)"
+        required: false
+        default: "v0.2.1"
   release:
     types: [published]
 
@@ -9,8 +14,16 @@ permissions:
   contents: write
 
 jobs:
-  build-macos-arm64:
-    runs-on: macos-latest
+  build-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,21 +42,28 @@ jobs:
         run: |
           python3 -m pytest -v
 
-      - name: Build standalone macOS executable
+      - name: Build standalone macOS executable (${{ matrix.arch }})
         run: |
           python3 build_exe.py
           chmod +x dist/PDF_Font_Outliner
-          cd dist && zip -r PDF_Font_Outliner_macOS_arm64.zip PDF_Font_Outliner
+          cat << 'EOF' > dist/Run_PDF_Font_Outliner.command
+          #!/bin/bash
+          cd "$(dirname "$0")"
+          ./PDF_Font_Outliner
+          EOF
+          chmod +x dist/Run_PDF_Font_Outliner.command
+          cd dist && zip -r "PDF_Font_Outliner_macOS_${{ matrix.arch }}.zip" PDF_Font_Outliner Run_PDF_Font_Outliner.command
 
-      - name: Upload macOS build artifact
+      - name: Upload macOS build artifact (${{ matrix.arch }})
         uses: actions/upload-artifact@v4
         with:
-          name: PDF_Font_Outliner_macOS_arm64
-          path: dist/PDF_Font_Outliner_macOS_arm64.zip
+          name: PDF_Font_Outliner_macOS_${{ matrix.arch }}
+          path: dist/PDF_Font_Outliner_macOS_${{ matrix.arch }}.zip
 
       - name: Attach macOS archive to GitHub Release
-        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.release_tag }}
+        if: env.TAG_NAME != ''
         run: |
-          gh release upload "${{ github.event.release.tag_name }}" dist/PDF_Font_Outliner_macOS_arm64.zip --clobber
+          gh release upload "$TAG_NAME" "dist/PDF_Font_Outliner_macOS_${{ matrix.arch }}.zip" --clobber
