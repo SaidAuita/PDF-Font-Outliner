@@ -28,12 +28,20 @@
   - Verifies syntax (`libqpdf`), page geometry, zero remaining text operators, independent `PDFium TextPage` text extraction (`0` chars), SHA-256 image/ICC preservation, and 300 DPI pixel-by-pixel + `16x16 px` tile visual comparison.
 - **100% License-Clean Stack (0 GPL / 0 AGPL)**: Built exclusively on MIT, Apache-2.0, BSD-3-Clause, and MPL-2.0 components (see [LICENSES.md](LICENSES.md)).
 
-### Quick Start — Standalone Windows `.exe`
+### Quick Start — Standalone Windows `.exe` & macOS Binaries
 
+**Windows x64:**
 1. Place `PDF_Font_Outliner.exe` into any folder containing PDF files.
 2. Double-click `PDF_Font_Outliner.exe`.
 3. Every `*.pdf` in that folder (excluding `*_outlined.pdf`) is converted to `<name>_outlined.pdf` and validated at 300 DPI.
 4. A single concise summary report `PDF_Outline_Report.txt` is written in the same folder.
+
+**macOS (Apple Silicon `arm64` & Intel `x86_64`):**
+1. Download `PDF_Font_Outliner_macOS_arm64.zip` (M1–M4) or `PDF_Font_Outliner_macOS_x86_64.zip` (Intel) from [GitHub Releases](https://github.com/SaidAuita/PDF-Font-Outliner/releases) and unzip into any folder with PDFs.
+2. Double-click `Run_PDF_Font_Outliner.command` (on first launch, right-click → **Open**, or run `xattr -dr com.apple.quarantine .` in Terminal).
+
+![Before and After on macOS — Adobe Illustrator 2026 CMYK Preview](img/before_after_mac.png)
+*macOS (Adobe Illustrator 2026, CMYK Preview): Left — missing system fonts; Right — outlined by `PDF_Font_Outliner` on macOS.*
 
 Optional CLI flags for `PDF_Font_Outliner.exe`:
 - `--dir "C:\path\to\folder"` — process a specific folder
@@ -113,11 +121,19 @@ py -3.12 -m venv .venv
 - **Точные контуры (`fontTools`)**: `TrueType`, `OpenType CFF/CFF2`, `Type1C`, `Type 1`, `Type 0/CIDFont` и векторные `Type 3`; аналитический перевод квадратичных кривых в кубические с нулевой погрешностью; все 8 режимов `Tr (0..7)`, включая обтравочные маски `W n`.
 - **Лицензионно чистая валидация (`pypdfium2` — Apache-2.0)**: проверка синтаксиса, отсутствия шрифтов и извлекаемого текста, попиксельная и блочная (`16×16 px`) сверка на 300 DPI. В проекте **0 GPL / 0 AGPL** зависимостей ([LICENSES.md](LICENSES.md)).
 
-### Быстрый запуск автономного `.exe`
+### Быстрый запуск автономных сборок (Windows и macOS)
 
+**Windows x64:**
 1. Скопируйте `PDF_Font_Outliner.exe` в папку с PDF-файлами и запустите двойным кликом.
 2. Рядом с каждым оригиналом появится `<имя>_outlined.pdf` (оригиналы не изменяются, файлы `*_outlined.pdf` при повторном запуске пропускаются).
 3. В той же папке создаётся единый краткий отчёт `PDF_Outline_Report.txt` по всем обработанным файлам.
+
+**macOS (Apple Silicon `arm64` и Intel `x86_64`):**
+1. Скачайте `PDF_Font_Outliner_macOS_arm64.zip` (M1–M4) или `PDF_Font_Outliner_macOS_x86_64.zip` (Intel) из [GitHub Releases](https://github.com/SaidAuita/PDF-Font-Outliner/releases) и распакуйте в папку с PDF.
+2. Запустите `Run_PDF_Font_Outliner.command` двойным кликом (при первом запуске: ПКМ → **Открыть**, либо `xattr -dr com.apple.quarantine .` в Терминале).
+
+![До и После на macOS — Adobe Illustrator 2026 (CMYK)](img/before_after_mac.png)
+*macOS (Adobe Illustrator 2026, CMYK Preview): слева — отсутствующие шрифты, справа — результат работы `PDF_Font_Outliner` на macOS.*
 
 ---
 
