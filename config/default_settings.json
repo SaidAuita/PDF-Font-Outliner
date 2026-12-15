@@ -1,0 +1,11 @@
+{
+  "convert_all_text": true,
+  "process_form_xobjects": true,
+  "process_appearance_streams": true,
+  "verify_residual_text": true,
+  "visual_validation": true,
+  "visual_dpi": 300,
+  "max_mean_abs_diff": 2.5,
+  "max_changed_pixel_ratio": 0.015,
+  "create_outlined_subfolder": false
+}

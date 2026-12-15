@@ -1,0 +1,25 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Build / PyInstaller
+build/
+dist/
+*.spec
+
+# Private test PDFs & temporary outputs
+test_PDF/
+output/
+*_outlined.pdf
+*_report.json
+*_report.html
+*_diff.png
+PDF_Outline_Report.txt
+logs/
