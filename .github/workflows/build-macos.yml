@@ -33,9 +33,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install qpdf headers via Homebrew (Intel x86_64)
+        if: matrix.arch == 'x86_64'
+        run: |
+          brew install qpdf
+
       - name: Install dependencies & PyInstaller
         run: |
           python3 -m pip install --upgrade pip
+          if [ "${{ matrix.arch }}" = "x86_64" ]; then
+            BREW_PREFIX="$(brew --prefix)"
+            export CPPFLAGS="-I${BREW_PREFIX}/include"
+            export LDFLAGS="-L${BREW_PREFIX}/lib"
+            export CMAKE_PREFIX_PATH="${BREW_PREFIX}"
+          fi
           python3 -m pip install -r requirements.txt pyinstaller
 
       - name: Run test suite
