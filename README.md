@@ -63,6 +63,45 @@ py -3.12 -m venv .venv
 
 ---
 
+## 🛠️ Other Projects
+
+**[Layer Compare](https://github.com/SaidAuita/Layer-Compare)**
+* Free UXP plugin for Adobe Photoshop 2027 to compare any two layers or nested groups using Photoshop's native GPU Quick Compare split view in 1 click.
+
+**[AI Dimension](https://github.com/SaidAuita/AI-Dimension)**
+* Modern CEP extension panel for Adobe Illustrator to automatically draw technical dimensions, bounds, gaps, and radius/diameter callouts.
+
+**[ID Dimension](https://github.com/SaidAuita/ID-Dimension)**
+* A similar dimensioning tool designed specifically for Adobe InDesign (includes both CEP panel and standalone `.jsx` ScriptUI palette).
+
+**[ComfyUI Photoshop Plugin (PH-CU-S)](https://github.com/SaidAuita/ComfyUI_PH-CU-S)**
+* A powerful Photoshop UXP plugin powered by ComfyUI, providing direct bidirectional integration with local generative AI models (including built-in Quick Compare, Prompt Library, Inpaint/Outpaint, and workflows) with zero cloud fees.
+
+### 💎 QR Code with Custom Shape Logo
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://ph-cu-s.com/ai-code-pro">
+        <img src="img/ai_code_pro.png" width="130" alt="AI Code PRO - Custom Shape Logo QR Code" /><br/>
+        <b>AI Code PRO</b>
+      </a><br/>
+      <sub>Vector Barcodes (18 Standards) & Designer QR Codes for <b>Adobe Illustrator</b></sub><br/><br/>
+      <a href="https://ph-cu-s.com/ai-code-pro"><img src="https://img.shields.io/badge/PRO-Illustrator%20Extension-orange.svg" alt="AI Code PRO" /></a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://ph-cu-s.com/id-code-pro">
+        <img src="img/id_code_pro.png" width="130" alt="ID Code PRO - Custom Shape Logo QR Code" /><br/>
+        <b>ID Code PRO</b>
+      </a><br/>
+      <sub>Vector Barcodes (18 Standards) & Designer QR Codes for <b>Adobe InDesign</b></sub><br/><br/>
+      <a href="https://ph-cu-s.com/id-code-pro"><img src="https://img.shields.io/badge/PRO-InDesign%20Extension-purple.svg" alt="ID Code PRO" /></a>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Русская версия
 
 Локальный инструмент допечатной подготовки (Prepress) для Windows, переводящий текстовые объекты PDF напрямую в точные векторные кривые Безье на уровне Content Streams — без растеризации, без пересборки документа и без Adobe Acrobat, PitStop или Ghostscript.
@@ -79,3 +118,42 @@ py -3.12 -m venv .venv
 1. Скопируйте `PDF_Font_Outliner.exe` в папку с PDF-файлами и запустите двойным кликом.
 2. Рядом с каждым оригиналом появится `<имя>_outlined.pdf` (оригиналы не изменяются, файлы `*_outlined.pdf` при повторном запуске пропускаются).
 3. В той же папке создаётся единый краткий отчёт `PDF_Outline_Report.txt` по всем обработанным файлам.
+
+---
+
+## 🛠️ Мои проекты
+
+**[Layer Compare](https://github.com/SaidAuita/Layer-Compare)**
+* Бесплатный UXP-плагин для Adobe Photoshop 2027, позволяющий в 1 клик сравнить любые два слоя или вложенные группы через нативную GPU-шторку Quick Compare.
+
+**[AI Dimension](https://github.com/SaidAuita/AI-Dimension)**
+* Современная CEP-панель для Adobe Illustrator для автоматического проставления технических размеров, габаритов, зазоров, радиусов и диаметров.
+
+**[ID Dimension](https://github.com/SaidAuita/ID-Dimension)**
+* Аналогичный инструмент для Adobe InDesign (включает как панель CEP, так и скрипт ScriptUI).
+
+**[ComfyUI Photoshop Plugin (PH-CU-S)](https://github.com/SaidAuita/ComfyUI_PH-CU-S)**
+* Мощный плагин для Photoshop на базе ComfyUI, обеспечивающий прямую интеграцию с локальными генеративными моделями (включает встроенный Quick Compare, библиотеку промптов, Inpaint/Outpaint и готовые workflow) без облачных подписок.
+
+### 💎 QR код с логотипом произвольной формы
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://ph-cu-s.com/ru/ai-code-pro">
+        <img src="img/ai_code_pro_ru.png" width="130" alt="AI Code PRO - QR код с логотипом произвольной формы" /><br/>
+        <b>AI Code PRO</b>
+      </a><br/>
+      <sub>Генератор векторных штрихкодов (18 стандартов) и дизайнерских QR-кодов для <b>Adobe Illustrator</b></sub><br/><br/>
+      <a href="https://ph-cu-s.com/ru/ai-code-pro"><img src="https://img.shields.io/badge/PRO-Расширение%20Illustrator-orange.svg" alt="AI Code PRO" /></a>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://ph-cu-s.com/ru/id-code-pro">
+        <img src="img/id_code_pro_ru.png" width="130" alt="ID Code PRO - QR код с логотипом произвольной формы" /><br/>
+        <b>ID Code PRO</b>
+      </a><br/>
+      <sub>Генератор векторных штрихкодов (18 стандартов) и дизайнерских QR-кодов для <b>Adobe InDesign</b></sub><br/><br/>
+      <a href="https://ph-cu-s.com/ru/id-code-pro"><img src="https://img.shields.io/badge/PRO-Расширение%20InDesign-purple.svg" alt="ID Code PRO" /></a>
+    </td>
+  </tr>
+</table>
